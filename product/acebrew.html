@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AceBrew — Dynace Global</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/product.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="node-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><circle cx="8" cy="10" r="3"/><circle cx="32" cy="10" r="3"/><circle cx="20" cy="30" r="3"/><line x1="8" y1="10" x2="32" y2="10"/><line x1="8" y1="10" x2="20" y2="30"/><line x1="32" y1="10" x2="20" y2="30"/></svg>
+      </span>
+      DYNACE
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="index.html#mission">About Us</a>
+      <a href="products.html" class="is-active">Products</a>
+      <a href="index.html#academy">Dynace Journal</a>
+      <a href="https://member.dynaceglobal.com/System/Security/hylogin.aspx" class="nav__cta">Sign In</a>
+      <button type="button" class="nav__cart" id="cartToggle" aria-label="Ouvrir le panier">
+        <svg viewBox="0 0 24 24"><path d="M4 5h2l2.4 12.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></svg>
+        <span class="nav__cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="breadcrumb">
+    <a href="index.html">Accueil</a><span>/</span><a href="products.html">Nos produits</a><span>/</span><strong>AceBrew</strong>
+  </p>
+</div>
+
+<section class="detail-hero wrap">
+  <div class="detail-hero__visual" data-fallback>
+    <img src="/assets/produit/AceBrew.webp" alt="AceBrew" onerror="this.closest('.detail-hero__visual').classList.add('img-missing')">
+  </div>
+  <div class="detail-hero__text">
+    <p class="eyebrow">AceBrew</p>
+    <h1>Le café qui prend soin de votre glycémie.</h1>
+    <p class="lede">Chaque tasse, sans le pic de sucre — l'énergie du café, la sérénité en plus.</p>
+    <div class="detail-hero__price">
+      <span class="price">$38</span>
+    </div>
+    <div class="detail-hero__actions cart-control" data-id="acebrew" data-name="AceBrew" data-price="38">
+      <div class="qty" data-qty>
+        <button type="button" class="qty__btn" data-action="dec" aria-label="Diminuer la quantité">−</button>
+        <span class="qty__val" data-qty-val>1</span>
+        <button type="button" class="qty__btn" data-action="inc" aria-label="Augmenter la quantité">+</button>
+      </div>
+      <button type="button" class="btn btn--cart" data-add-to-cart style="width:auto;">Ajouter au panier</button>
+    </div>
+  </div>
+</section>
+
+<section class="detail-block">
+  <div class="wrap">
+    <p class="kicker">À propos</p>
+    <h2>Qu'est-ce qu'AceBrew ?</h2>
+    <p class="lede">AceBrew est un café fonctionnel enrichi en NMN et en Gymnema Sylvestre, pensé pour offrir l'énergie et le plaisir du café tout en accompagnant une meilleure gestion de la glycémie à chaque gorgée.</p>
+  </div>
+</section>
+
+<section class="detail-block" style="padding-top:0;">
+  <div class="wrap">
+    <h2>Quelles sont les causes des pics de glycémie ?</h2>
+    <div class="causes-grid">
+      <div class="cause-card reveal">
+        <h3>Boissons sucrées ou transformées</h3>
+        <p>Le sucre ajouté provoque une hausse rapide et instable de la glycémie.</p>
+      </div>
+      <div class="cause-card reveal">
+        <h3>Sédentarité après les repas</h3>
+        <p>L'inactivité ralentit l'absorption du glucose par les muscles.</p>
+      </div>
+      <div class="cause-card reveal">
+        <h3>Manque de fibres</h3>
+        <p>Une alimentation pauvre en fibres accélère l'absorption des sucres.</p>
+      </div>
+      <div class="cause-card reveal">
+        <h3>Stress chronique</h3>
+        <p>Le cortisol élevé favorise le relargage de glucose dans le sang.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-block ingredients">
+  <div class="wrap">
+    <p class="kicker">Formulation</p>
+    <h2>Ingrédients principaux d'ACEBREW</h2>
+    <div class="ingredients-grid">
+      <div class="ingredient-card reveal">
+        <span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="2" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="22" y2="12"/></svg></span>
+        <p>Café Arabica</p>
+      </div>
+      <div class="ingredient-card reveal">
+        <span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="2" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="22" y2="12"/></svg></span>
+        <p>NMN (Nicotinamide Mononucléotide)</p>
+      </div>
+      <div class="ingredient-card reveal">
+        <span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="2" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="22" y2="12"/></svg></span>
+        <p>Extrait de Gymnema Sylvestre</p>
+      </div>
+      <div class="ingredient-card reveal">
+        <span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="2" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="22" y2="12"/></svg></span>
+        <p>Chrome picolinate</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-block">
+  <div class="wrap">
+    <p class="kicker">Mode d'emploi</p>
+    <h2>Comment consommer</h2>
+    <div class="usage">
+      <span class="node-ico node-ico--light"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><line x1="12" y1="6" x2="6" y2="18"/><line x1="12" y1="6" x2="18" y2="18"/></svg></span>
+      <p>Verser 1 sachet dans 150ml d'eau chaude, mélanger et déguster à tout moment de la journée.</p>
+    </div>
+  </div>
+</section>
+
+<section class="other-products">
+  <div class="wrap">
+    <p class="kicker">Découvrez d'autres produits</p>
+    <div class="other-products__scroll">
+      <a href="rocenta.html" class="other-card">
+        <div class="other-card__visual" data-fallback>
+          <img src="assets/rocenta.jpg" alt="Rocenta" loading="lazy" onerror="this.closest('.other-card__visual').classList.add('img-missing')">
+        </div>
+        <p>Rocenta</p>
+      </a>
+      <a href="lyftmax.html" class="other-card">
+        <div class="other-card__visual" data-fallback>
+          <img src="assets/lyftmax.jpg" alt="Lyftmax" loading="lazy" onerror="this.closest('.other-card__visual').classList.add('img-missing')">
+        </div>
+        <p>Lyftmax</p>
+      </a>
+      <a href="urbanism.html" class="other-card">
+        <div class="other-card__visual" data-fallback>
+          <img src="assets/urbanism.jpg" alt="Urbanism" loading="lazy" onerror="this.closest('.other-card__visual').classList.add('img-missing')">
+        </div>
+        <p>Urbanism</p>
+      </a>
+      <a href="collagene.html" class="other-card">
+        <div class="other-card__visual" data-fallback>
+          <img src="assets/collagene.jpg" alt="Collagène" loading="lazy" onerror="this.closest('.other-card__visual').classList.add('img-missing')">
+        </div>
+        <p>Collagène</p>
+      </a>
+      <a href="aceguard.html" class="other-card">
+        <div class="other-card__visual" data-fallback>
+          <img src="assets/aceguard.jpg" alt="Ace Guard" loading="lazy" onerror="this.closest('.other-card__visual').classList.add('img-missing')">
+        </div>
+        <p>Ace Guard</p>
+      </a>
+      <a href="triple-root-coffee.html" class="other-card">
+        <div class="other-card__visual" data-fallback>
+          <img src="assets/triple-root-coffee.jpg" alt="Triple Root Coffee" loading="lazy" onerror="this.closest('.other-card__visual').classList.add('img-missing')">
+        </div>
+        <p>Triple Root Coffee</p>
+      </a>
+      <a href="daynight.html" class="other-card">
+        <div class="other-card__visual" data-fallback>
+          <img src="assets/daynight.jpg" alt="Day & Night Protection Toothpaste" loading="lazy" onerror="this.closest('.other-card__visual').classList.add('img-missing')">
+        </div>
+        <p>Day & Night Protection Toothpaste</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <a href="index.html" class="nav__logo nav__logo--footer">
+        <span class="node-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><circle cx="8" cy="10" r="3"/><circle cx="32" cy="10" r="3"/><circle cx="20" cy="30" r="3"/><line x1="8" y1="10" x2="32" y2="10"/><line x1="8" y1="10" x2="20" y2="30"/><line x1="32" y1="10" x2="20" y2="30"/></svg>
+        </span>
+        DYNACE
+      </a>
+      <p class="footer__addr">D-G-05, One South Street Mall, Jln OS, Serdang Perdana,<br>43300, Seri Kembangan, S.D.E</p>
+      <p class="footer__addr">Email : <a href="mailto:support@dynaceglobal.com">support@dynaceglobal.com</a></p>
+    </div>
+    <nav class="footer__links">
+      <a href="index.html#mission">About Us</a>
+      <a href="products.html">Products</a>
+      <a href="index.html#academy">Dynace Journal</a>
+      <a href="index.html">Privacy Policy</a>
+    </nav>
+  </div>
+  <div class="wrap footer__legal">
+    © 2025 Dynamic Ace Global Sdn Bhd. 202201043169 (1488866-W) AJL932468. All rights reserved.
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <div class="cart-drawer__head">
+    <h3>Votre panier</h3>
+    <button type="button" class="cart-drawer__close" id="cartClose" aria-label="Fermer le panier">×</button>
+  </div>
+  <div class="cart-drawer__items" id="cartItems">
+    <p class="cart-empty" id="cartEmpty">Votre panier est vide pour le moment.</p>
+  </div>
+  <div class="cart-drawer__foot">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">$0</span>
+    </div>
+    <a href="https://member.dynaceglobal.com/System/Security/hylogin.aspx" class="btn btn--primary cart-checkout">Passer par mon distributeur</a>
+    <p class="cart-note">Les commandes sont finalisées auprès de votre distributeur Dynace ou via votre espace membre.</p>
+  </div>
+</aside>
+
+<script src="/product.js"></script>
+</body>
+</html>
