@@ -33,12 +33,22 @@ if (reduceMotion) {
   revealEls.forEach(el => io.observe(el));
 }
 
-// ============ Stat counters ============
+// ============ Stat counters (avec format FCFA) ============
 const statEls = document.querySelectorAll('.stat__num');
+
+function formatFCFA(number) {
+  return number.toLocaleString('fr-FR') + ' FCFA';
+}
+
+function formatNumber(number) {
+  return number.toLocaleString('fr-FR');
+}
 
 function animateCount(el) {
   const target = parseInt(el.dataset.count, 10);
   const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const isCurrency = el.dataset.currency === 'true';
   const duration = 1400;
   const start = performance.now();
 
@@ -46,11 +56,21 @@ function animateCount(el) {
     const progress = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
     const value = Math.floor(eased * target);
-    el.textContent = prefix + value.toLocaleString('en-US');
+    
+    if (isCurrency) {
+      el.textContent = prefix + value.toLocaleString('fr-FR') + ' FCFA';
+    } else {
+      el.textContent = prefix + value.toLocaleString('fr-FR') + suffix;
+    }
+    
     if (progress < 1) {
       requestAnimationFrame(tick);
     } else {
-      el.textContent = prefix + target.toLocaleString('en-US');
+      if (isCurrency) {
+        el.textContent = prefix + target.toLocaleString('fr-FR') + ' FCFA';
+      } else {
+        el.textContent = prefix + target.toLocaleString('fr-FR') + suffix;
+      }
     }
   }
   requestAnimationFrame(tick);
@@ -58,7 +78,16 @@ function animateCount(el) {
 
 if (reduceMotion) {
   statEls.forEach(el => {
-    el.textContent = (el.dataset.prefix || '') + parseInt(el.dataset.count, 10).toLocaleString('en-US');
+    const target = parseInt(el.dataset.count, 10);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const isCurrency = el.dataset.currency === 'true';
+    
+    if (isCurrency) {
+      el.textContent = prefix + target.toLocaleString('fr-FR') + ' FCFA';
+    } else {
+      el.textContent = prefix + target.toLocaleString('fr-FR') + suffix;
+    }
   });
 } else {
   const statObserver = new IntersectionObserver((entries) => {

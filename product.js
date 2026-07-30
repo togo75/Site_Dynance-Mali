@@ -2,17 +2,19 @@
 const burger = document.getElementById('burger');
 const navLinks = document.getElementById('navLinks');
 
-burger.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('is-open');
-  burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-});
-
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('is-open');
-    burger.setAttribute('aria-expanded', 'false');
+if (burger && navLinks) {
+  burger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
-});
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
 
 // ============ Scroll reveal ============
 const revealEls = document.querySelectorAll('.reveal');
@@ -46,11 +48,11 @@ function animateCount(el) {
     const progress = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
     const value = Math.floor(eased * target);
-    el.textContent = prefix + value.toLocaleString('en-US');
+    el.textContent = prefix + value.toLocaleString('fr-FR');
     if (progress < 1) {
       requestAnimationFrame(tick);
     } else {
-      el.textContent = prefix + target.toLocaleString('en-US');
+      el.textContent = prefix + target.toLocaleString('fr-FR');
     }
   }
   requestAnimationFrame(tick);
@@ -58,7 +60,7 @@ function animateCount(el) {
 
 if (reduceMotion) {
   statEls.forEach(el => {
-    el.textContent = (el.dataset.prefix || '') + parseInt(el.dataset.count, 10).toLocaleString('en-US');
+    el.textContent = (el.dataset.prefix || '') + parseInt(el.dataset.count, 10).toLocaleString('fr-FR');
   });
 } else {
   const statObserver = new IntersectionObserver((entries) => {
@@ -73,9 +75,10 @@ if (reduceMotion) {
   statEls.forEach(el => statObserver.observe(el));
 }
 
-// ============ Shop cart ============
+// ============ Shop cart (CORRIGÉ) ============
 (function initCart() {
-  const shopCards = document.querySelectorAll('.shop-card');
+  // Sélectionner TOUS les produits (shop-card ET cart-control pour les pages détaillées)
+  const shopCards = document.querySelectorAll('.shop-card, .cart-control');
   const cartToggle = document.getElementById('cartToggle');
   const cartDrawer = document.getElementById('cartDrawer');
   const cartOverlay = document.getElementById('cartOverlay');
@@ -85,11 +88,16 @@ if (reduceMotion) {
   const cartTotalEl = document.getElementById('cartTotal');
   const cartCountEl = document.getElementById('cartCount');
 
-  if (!cartToggle) return;
+  // Si le panier n'existe pas sur la page, on arrête
+  if (!cartToggle || !cartDrawer) {
+    console.warn('⚠️ Panier non trouvé sur cette page');
+    return;
+  }
 
-  const STORAGE_KEY = 'dynace-cart';
+  const STORAGE_KEY = 'gjshop-cart';
   let cart = [];
 
+  // Charger le panier depuis localStorage
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) cart = JSON.parse(saved);
@@ -100,122 +108,191 @@ if (reduceMotion) {
   function saveCart() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-    } catch (e) { /* storage unavailable, cart stays in-memory */ }
+    } catch (e) {
+      console.warn('⚠️ Impossible de sauvegarder le panier');
+    }
   }
 
+  // ============ FORMAT FCFA ============
   function formatPrice(n) {
-    return '$' + n.toLocaleString('en-US');
+    return n.toLocaleString('fr-FR') + ' FCFA';
   }
 
+  // ============ RENDER CART ============
   function renderCart() {
-    cartItemsEl.querySelectorAll('.cart-item').forEach(el => el.remove());
+    // Supprimer les anciens items
+    const existingItems = cartItemsEl.querySelectorAll('.cart-item');
+    existingItems.forEach(el => el.remove());
 
     if (cart.length === 0) {
-      cartEmptyEl.style.display = 'block';
-    } else {
-      cartEmptyEl.style.display = 'none';
-      cart.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'cart-item';
-        row.innerHTML = `
-          <div class="cart-item__visual">${item.svg || ''}</div>
-          <div class="cart-item__info">
-            <h4>${item.name}</h4>
-            <div class="cart-item__row">
-              <span class="cart-item__price">${item.qty} × ${formatPrice(item.price)}</span>
-              <button type="button" class="cart-item__remove" data-remove="${item.id}">Retirer</button>
-            </div>
-          </div>
-        `;
-        cartItemsEl.appendChild(row);
-      });
+      if (cartEmptyEl) cartEmptyEl.style.display = 'block';
+      if (cartTotalEl) cartTotalEl.textContent = '0 FCFA';
+      if (cartCountEl) cartCountEl.textContent = '0';
+      return;
     }
 
-    const total = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
-    const count = cart.reduce((sum, item) => sum + item.qty, 0);
-    cartTotalEl.textContent = formatPrice(total);
-    cartCountEl.textContent = count;
+    if (cartEmptyEl) cartEmptyEl.style.display = 'none';
 
+    cart.forEach((item, index) => {
+      const row = document.createElement('div');
+      row.className = 'cart-item';
+      row.innerHTML = `
+        <div class="cart-item__visual">${item.svg || ''}</div>
+        <div class="cart-item__info">
+          <h4>${item.name || 'Produit'}</h4>
+          <div class="cart-item__row">
+            <span class="cart-item__price">${item.qty || 1} × ${formatPrice(item.price || 0)}</span>
+            <button type="button" class="cart-item__remove" data-remove="${item.id || index}">Retirer</button>
+          </div>
+        </div>
+      `;
+      cartItemsEl.appendChild(row);
+    });
+
+    const total = cart.reduce((sum, item) => sum + (item.qty || 1) * (item.price || 0), 0);
+    const count = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+    
+    if (cartTotalEl) cartTotalEl.textContent = formatPrice(total);
+    if (cartCountEl) cartCountEl.textContent = count;
+
+    // Événements de suppression
     cartItemsEl.querySelectorAll('[data-remove]').forEach(btn => {
       btn.addEventListener('click', () => {
-        cart = cart.filter(item => item.id !== btn.dataset.remove);
+        cart = cart.filter(item => (item.id || '') !== btn.dataset.remove);
         saveCart();
         renderCart();
       });
     });
   }
 
+  // ============ ADD TO CART ============
   function addToCart(id, name, price, qty, svgMarkup) {
+    // Vérifier que les données sont valides
+    if (!id || !name || isNaN(price) || price <= 0) {
+      console.error('❌ Données produit invalides :', { id, name, price });
+      return false;
+    }
+
     const existing = cart.find(item => item.id === id);
     if (existing) {
-      existing.qty += qty;
+      existing.qty = (existing.qty || 1) + (qty || 1);
     } else {
-      cart.push({ id, name, price, qty, svg: svgMarkup });
+      cart.push({ 
+        id: id, 
+        name: name, 
+        price: price, 
+        qty: qty || 1, 
+        svg: svgMarkup || '' 
+      });
     }
     saveCart();
     renderCart();
+    return true;
   }
 
+  // ============ DRAWER CONTROLS ============
   function openDrawer() {
-    cartDrawer.classList.add('is-open');
-    cartOverlay.classList.add('is-open');
-    cartDrawer.setAttribute('aria-hidden', 'false');
+    if (cartDrawer) {
+      cartDrawer.classList.add('is-open');
+      cartDrawer.setAttribute('aria-hidden', 'false');
+    }
+    if (cartOverlay) cartOverlay.classList.add('is-open');
   }
 
   function closeDrawer() {
-    cartDrawer.classList.remove('is-open');
-    cartOverlay.classList.remove('is-open');
-    cartDrawer.setAttribute('aria-hidden', 'true');
+    if (cartDrawer) {
+      cartDrawer.classList.remove('is-open');
+      cartDrawer.setAttribute('aria-hidden', 'true');
+    }
+    if (cartOverlay) cartOverlay.classList.remove('is-open');
   }
 
+  // Événements du panier
   cartToggle.addEventListener('click', openDrawer);
-  cartClose.addEventListener('click', closeDrawer);
-  cartOverlay.addEventListener('click', closeDrawer);
+  if (cartClose) cartClose.addEventListener('click', closeDrawer);
+  if (cartOverlay) cartOverlay.addEventListener('click', closeDrawer);
+  
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeDrawer();
   });
+
+  // ============ GESTION DES PRODUITS ============
+  if (shopCards.length === 0) {
+    console.warn('⚠️ Aucun produit trouvé sur cette page');
+    renderCart();
+    return;
+  }
 
   shopCards.forEach(card => {
     const qtyValEl = card.querySelector('[data-qty-val]');
     const addBtn = card.querySelector('[data-add-to-cart]');
     let qty = 1;
 
+    // Vérifier que le produit a les attributs nécessaires
+    const hasRequiredAttrs = card.dataset.id && card.dataset.name && card.dataset.price;
+    
+    if (!hasRequiredAttrs) {
+      console.warn('⚠️ Produit sans attributs data-* :', card);
+      return;
+    }
+
+    // Gestion des boutons + et -
     card.querySelectorAll('.qty__btn').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         if (btn.dataset.action === 'inc') qty += 1;
         if (btn.dataset.action === 'dec') qty = Math.max(1, qty - 1);
-        qtyValEl.textContent = qty;
+        if (qtyValEl) qtyValEl.textContent = qty;
       });
     });
 
+    // Bouton "Ajouter au panier"
     if (addBtn) {
-      addBtn.addEventListener('click', () => {
+      addBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
         const id = card.dataset.id;
         const name = card.dataset.name;
         const price = parseFloat(card.dataset.price);
-        const visual = card.querySelector('.shop-card__visual img');
+
+        // Récupérer l'image (supporte .shop-card__visual img ET .detail-hero__visual img)
+        let visual = card.querySelector('.shop-card__visual img');
+        if (!visual) visual = card.querySelector('.detail-hero__visual img');
         const svgMarkup = visual ? visual.outerHTML : '';
 
-        addToCart(id, name, price, qty, svgMarkup);
+        // Ajouter au panier
+        const success = addToCart(id, name, price, qty, svgMarkup);
 
-        addBtn.classList.add('is-added');
-        const originalText = addBtn.textContent;
-        addBtn.textContent = 'Ajouté ✓';
-        setTimeout(() => {
-          addBtn.classList.remove('is-added');
-          addBtn.textContent = originalText;
-        }, 1200);
+        if (success) {
+          // Feedback visuel
+          addBtn.classList.add('is-added');
+          const originalText = addBtn.textContent;
+          addBtn.textContent = '✅ Ajouté !';
+          setTimeout(() => {
+            addBtn.classList.remove('is-added');
+            addBtn.textContent = originalText;
+          }, 1500);
 
-        qty = 1;
-        qtyValEl.textContent = qty;
-        openDrawer();
+          // Réinitialiser la quantité
+          qty = 1;
+          if (qtyValEl) qtyValEl.textContent = qty;
+
+          // Ouvrir le panier
+          openDrawer();
+        } else {
+          alert('❌ Erreur : impossible d\'ajouter ce produit. Vérifiez les données.');
+        }
       });
     }
   });
 
+  // Initialiser l'affichage du panier
   renderCart();
+  console.log('✅ Panier initialisé avec', cart.length, 'article(s)');
 })();
 
+// ============ Hero network animation ============
 (function initHeroField() {
   const field = document.getElementById('heroField');
   if (!field || reduceMotion) return;
@@ -287,3 +364,5 @@ if (reduceMotion) {
     makeNodes();
   });
 })();
+
+console.log('✅ Tous les scripts sont chargés !');

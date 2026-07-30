@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Products — Dynace Global</title>
+<title>Nos produits — G-J SHOP | Dynace Global</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -15,16 +15,14 @@
 <header class="nav" id="nav">
   <div class="nav__inner">
     <a href="index.html" class="nav__logo">
-      <span class="node-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40"><circle cx="8" cy="10" r="3"/><circle cx="32" cy="10" r="3"/><circle cx="20" cy="30" r="3"/><line x1="8" y1="10" x2="32" y2="10"/><line x1="8" y1="10" x2="20" y2="30"/><line x1="32" y1="10" x2="20" y2="30"/></svg>
-      </span>
-      DYNACE
+      <img src="/assets/logo/1.jpeg" alt="G-J SHOP" class="nav__logo-img" />
+      <span class="nav__logo-text">G-J SHOP</span>
     </a>
     <nav class="nav__links" id="navLinks">
-      <a href="index.html#mission">About Us</a>
-      <a href="products.html" class="is-active">Products</a>
-      <a href="index.html#academy">Dynace Journal</a>
-      <a href="https://member.dynaceglobal.com/System/Security/hylogin.aspx" class="nav__cta">Sign In</a>
+      <a href="index.html">Accueil</a>
+      <a href="products.html" class="is-active">Nos produits</a>
+      <a href="#">Assistance / Conseil</a>
+      <a href="https://wa.me/22382016376" class="nav__cta">Contact</a>
       <button type="button" class="nav__cart" id="cartToggle" aria-label="Ouvrir le panier">
         <svg viewBox="0 0 24 24"><path d="M4 5h2l2.4 12.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></svg>
         <span class="nav__cart-count" id="cartCount">0</span>
@@ -36,38 +34,40 @@
   </div>
 </header>
 
-<!-- ================= HERO ================= -->
-<section class="hero hero--products" id="top">
-  <div class="hero__field" id="heroField" aria-hidden="true"></div>
-  <div class="hero__inner">
-    <p class="eyebrow">La gamme Dynace</p>
-    <h1 class="hero__title">Why We Built<br><span>These Products.</span></h1>
-    <p class="hero__sub">Nous n'avons pas commencé par une idée de produit. Nous avons commencé par les personnes pour qui nous voulions construire.</p>
-    <a href="#gamme" class="btn btn--primary">Explore Product</a>
-  </div>
-</section>
+<!-- ================= HOW TO CHOOSE ================= -->
+<section class="choose">
+  <div class="wrap">
+    <p class="kicker">💡 Mode d'emploi</p>
+    <h2 class="section-title">Comment choisir vos compléments alimentaires</h2>
+    <p class="lede choose__lede">Tirez le meilleur parti de nos compléments alimentaires Dynace en suivant ces étapes simples.</p>
 
-
-<!-- ================= TRANSPARENCY ================= -->
-<section class="transparency">
-  <div class="wrap transparency__grid">
-    <div class="reveal">
-      <p class="kicker">Transparence à chaque ingrédient</p>
-      <h2>Chaque produit joue un rôle.</h2>
-      <p class="lede">Pensé pour répondre à de vraies préoccupations de santé grâce à des ingrédients naturels soutenus par la recherche scientifique — un soutien ciblé, là où votre corps en a le plus besoin.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step__num">1</span>
+        <h3>Connaître vos besoins</h3>
+        <p>Identifiez vos objectifs de bien-être et choisissez les compléments alimentaires qui y répondent le mieux.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step__num">2</span>
+        <h3>Lire les détails</h3>
+        <p>Référez-vous à l'étiquette du produit ou consultez votre distributeur Dynace pour un usage adapté.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step__num">3</span>
+        <h3>Suivre votre progression</h3>
+        <p>Observez vos améliorations et ajustez votre programme si nécessaire avec votre réseau.</p>
+      </div>
     </div>
-    <ul class="fact-list reveal">
-      <li><span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/></svg></span>Certains sont conçus pour dynamiser vos matins sans pic de sucre.</li>
-      <li><span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/></svg></span>D'autres pour restaurer ce que l'âge ou le stress prennent à vos cellules.</li>
-      <li><span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/></svg></span>D'autres encore pour accompagner les cycles et défis que vivent les femmes chaque mois.</li>
-      <li><span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/></svg></span>Et certains pour renforcer votre immunité, en silence — avant même l'apparition des symptômes.</li>
-    </ul>
   </div>
 </section>
 
 <!-- ================= PRODUCT GRID / SHOP ================= -->
 <section class="products" id="gamme">
   <div class="wrap">
+    <p class="kicker" style="text-align:center;">🌿 Compléments alimentaires Dynace Global</p>
+    <h2 class="section-title" style="text-align:center;">Notre gamme de produits</h2>
+    <p class="lede" style="text-align:center;max-width:640px;margin:0 auto 2rem;">Des compléments alimentaires de qualité, formulés pour répondre à vos besoins au quotidien. Rejoignez notre réseau et découvrez une nouvelle approche du bien-être.</p>
+
     <div class="shop-grid">
       <article class="shop-card reveal cart-control" data-id="rocenta" data-name="Rocenta" data-price="68">
         <div class="shop-card__visual shop-card__visual--mint">
@@ -78,7 +78,7 @@
           <p>Pour la peau, l'énergie et le soutien cellulaire — placenta végétal et NMN pour un anti-âge moderne.</p>
         </div>
         <div class="shop-card__foot">
-          <span class="price">$68</span>
+          <span class="price">36 000 FCFA</span>
           <div class="qty" data-qty>
             <button type="button" class="qty__btn" data-action="dec" aria-label="Diminuer la quantité">−</button>
             <span class="qty__val" data-qty-val>1</span>
@@ -98,7 +98,7 @@
           <p>Votre cycle, votre rythme, votre pouvoir — formulé pour la clarté hormonale, la confiance et la libido.</p>
         </div>
         <div class="shop-card__foot">
-          <span class="price">$52</span>
+          <span class="price">26 000 FCFA</span>
           <div class="qty" data-qty>
             <button type="button" class="qty__btn" data-action="dec" aria-label="Diminuer la quantité">−</button>
             <span class="qty__val" data-qty-val>1</span>
@@ -118,7 +118,7 @@
           <p>Double action : brûle les graisses le jour, détoxifie la nuit — pensé pour de vraies routines.</p>
         </div>
         <div class="shop-card__foot">
-          <span class="price">$45</span>
+          <span class="price">36 000 FCFA</span>
           <div class="qty" data-qty>
             <button type="button" class="qty__btn" data-action="dec" aria-label="Diminuer la quantité">−</button>
             <span class="qty__val" data-qty-val>1</span>
@@ -138,7 +138,7 @@
           <p>Le café sans pic de glycémie — NMN et Gymnema Sylvestre agissent à chaque gorgée.</p>
         </div>
         <div class="shop-card__foot">
-          <span class="price">$38</span>
+          <span class="price">36 000 FCFA</span>
           <div class="qty" data-qty>
             <button type="button" class="qty__btn" data-action="dec" aria-label="Diminuer la quantité">−</button>
             <span class="qty__val" data-qty-val>1</span>
@@ -158,7 +158,7 @@
           <p>Sip. Sleep. Shine. Mélange de collagène avancé pour l'éclat de la peau, un sommeil profond et une régénération complète.</p>
         </div>
         <div class="shop-card__foot">
-          <span class="price">$58</span>
+          <span class="price">28 000 FCFA</span>
           <div class="qty" data-qty>
             <button type="button" class="qty__btn" data-action="dec" aria-label="Diminuer la quantité">−</button>
             <span class="qty__val" data-qty-val>1</span>
@@ -178,7 +178,7 @@
           <p>Armure immunitaire quotidienne — conçue pour défendre, récupérer et garder votre système immunitaire prêt.</p>
         </div>
         <div class="shop-card__foot">
-          <span class="price">$42</span>
+          <span class="price">24 000 FCFA</span>
           <div class="qty" data-qty>
             <button type="button" class="qty__btn" data-action="dec" aria-label="Diminuer la quantité">−</button>
             <span class="qty__val" data-qty-val>1</span>
@@ -198,7 +198,7 @@
           <p>Une formule pour hommes dans chaque gorgée — pour la force, l'endurance et la concentration.</p>
         </div>
         <div class="shop-card__foot">
-          <span class="price">$40</span>
+          <span class="price">36 000 FCFA</span>
           <div class="qty" data-qty>
             <button type="button" class="qty__btn" data-action="dec" aria-label="Diminuer la quantité">−</button>
             <span class="qty__val" data-qty-val>1</span>
@@ -218,7 +218,7 @@
           <p>DEUX dentifrices, UNE routine complète. Bouclier du matin &amp; réparation de la nuit.</p>
         </div>
         <div class="shop-card__foot">
-          <span class="price">$24</span>
+          <span class="price">26 000 FCFA</span>
           <div class="qty" data-qty>
             <button type="button" class="qty__btn" data-action="dec" aria-label="Diminuer la quantité">−</button>
             <span class="qty__val" data-qty-val>1</span>
@@ -228,51 +228,40 @@
           <a href="/product/daynight.html" class="shop-card__details">Détails</a>
         </div>
       </article>
-
     </div>
   </div>
 </section>
 
-<!-- ================= HOW TO CHOOSE ================= -->
-<section class="choose">
-  <div class="wrap">
-    <p class="kicker">Mode d'emploi</p>
-    <h2 class="section-title">How to Choose Our Products</h2>
-    <p class="lede choose__lede">Tirez le meilleur parti de nos compléments en suivant ces étapes simples.</p>
-
-    <div class="steps">
-      <div class="step reveal">
-        <span class="step__num">1</span>
-        <h3>Understand Your Needs</h3>
-        <p>Identifiez vos objectifs de santé et choisissez les compléments qui y répondent le mieux.</p>
-      </div>
-      <div class="step reveal">
-        <span class="step__num">2</span>
-        <h3>Follow Dosage Guideline</h3>
-        <p>Référez-vous à l'étiquette du produit ou consultez un professionnel de santé pour un usage adapté.</p>
-      </div>
-      <div class="step reveal">
-        <span class="step__num">3</span>
-        <h3>Track Your Progress</h3>
-        <p>Observez vos améliorations et ajustez votre programme si nécessaire.</p>
-      </div>
+<!-- ================= TRANSPARENCY ================= -->
+<section class="transparency">
+  <div class="wrap transparency__grid">
+    <div class="reveal">
+      <p class="kicker">🔬 Transparence à chaque ingrédient</p>
+      <h2>Chaque produit joue un rôle.</h2>
+      <p class="lede">Pensé pour répondre à de vrais besoins de bien-être grâce à des ingrédients naturels soutenus par la recherche scientifique — un soutien ciblé, là où votre corps en a le plus besoin.</p>
     </div>
+    <ul class="fact-list reveal">
+      <li><span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/></svg></span>Certains sont conçus pour dynamiser vos matins sans pic de sucre.</li>
+      <li><span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/></svg></span>D'autres pour restaurer ce que l'âge ou le stress prennent à vos cellules.</li>
+      <li><span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/></svg></span>D'autres encore pour accompagner les cycles et défis que vivent les femmes chaque mois.</li>
+      <li><span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/></svg></span>Et certains pour renforcer votre immunité, en silence — avant même l'apparition des symptômes.</li>
+    </ul>
   </div>
 </section>
 
 <!-- ================= STORIES ================= -->
 <section class="stories">
   <div class="wrap">
-    <p class="kicker">Real Stories. Real Systems.</p>
+    <p class="kicker">💬 De réels retours sur les produits</p>
     <h2 class="section-title section-title--dark">Des histoires vraies, vécues par notre communauté.</h2>
 
     <div class="stories__grid">
       <blockquote class="story-card reveal">
-        <p>Dynace Global est l'une des entreprises MLM qui a changé mon bien-être, tant sur le plan de la santé que sur le plan financier. Rejoignez Dynace Global en toute confiance si vous voulez vraiment changer votre statut de vie.</p>
+        <p>Dynace Global est l'une des entreprises de réseau qui a changé mon bien-être, tant sur le plan de la santé que sur le plan financier. Rejoignez Dynace Global en toute confiance si vous voulez vraiment changer votre statut de vie.</p>
         <cite>Partenaire Dynace</cite>
       </blockquote>
       <blockquote class="story-card reveal">
-        <p>Parce que la santé est la clé de toute réussite, la présence de Dynace Global sur le marché indonésien et ses produits sont une bénédiction, en particulier pour ceux qui ont connu des bienfaits extraordinaires à des prix très raisonnables.</p>
+        <p>Parce que la santé est la clé de toute réussite, la présence de Dynace Global sur le marché indonésien et ses compléments alimentaires sont une bénédiction, en particulier pour ceux qui ont connu des bienfaits extraordinaires à des prix très raisonnables.</p>
         <cite>Partenaire Dynace — Indonésie</cite>
       </blockquote>
       <blockquote class="story-card reveal">
@@ -283,41 +272,71 @@
   </div>
 </section>
 
-<!-- ================= ECOSYSTEM CTA ================= -->
-<section class="ecosystem">
-  <div class="wrap ecosystem__inner">
-    <div class="node-mark ecosystem__mark" aria-hidden="true">
-      <svg viewBox="0 0 40 40"><circle cx="8" cy="10" r="3"/><circle cx="32" cy="10" r="3"/><circle cx="20" cy="30" r="3"/><line x1="8" y1="10" x2="32" y2="10"/><line x1="8" y1="10" x2="20" y2="30"/><line x1="32" y1="10" x2="20" y2="30"/></svg>
-    </div>
-    <p class="kicker">Step Into the Dynace Ecosystem</p>
-    <h2>Derrière chaque produit, un plan. Derrière chaque résultat, un système reproductible.</h2>
-    <p class="lede ecosystem__lede">Ceci est Dynace — construit pour ceux qui ne veulent pas seulement se sentir mieux, mais construire mieux.</p>
-    <a href="https://member.dynaceglobal.com/System/Security/hylogin.aspx" class="btn btn--primary">Get Started — The Right Way</a>
-  </div>
-</section>
-
 <!-- ================= FOOTER ================= -->
 <footer class="footer">
   <div class="wrap footer__grid">
+    <!-- Colonne 1 : Logo & Infos -->
     <div>
-      <a href="index.html" class="nav__logo nav__logo--footer">
+      <a href="#top" class="nav__logo nav__logo--footer">
         <span class="node-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40"><circle cx="8" cy="10" r="3"/><circle cx="32" cy="10" r="3"/><circle cx="20" cy="30" r="3"/><line x1="8" y1="10" x2="32" y2="10"/><line x1="8" y1="10" x2="20" y2="30"/><line x1="32" y1="10" x2="20" y2="30"/></svg>
         </span>
-        DYNACE
+        G-J SHOP
       </a>
-      <p class="footer__addr">D-G-05, One South Street Mall, Jln OS, Serdang Perdana,<br>43300, Seri Kembangan, S.D.E</p>
-      <p class="footer__addr">Email : <a href="mailto:support@dynaceglobal.com">support@dynaceglobal.com</a></p>
+      <p class="footer__addr">
+        <strong>📍 Adresse :</strong> Bamako Mali, Kalaban Coro<br>
+        <strong>📞 Téléphone :</strong> <a href="tel:+22382016376">+223 82 01 63 76</a><br>
+        <strong>📧 Email :</strong> <a href="mailto:gjshop@dynace.com">gjshop@dynace.com</a>
+      </p>
+      <p class="footer__addr" style="margin-top:12px;font-size:13px;color:rgba(251,252,249,0.6);">
+        <strong>Horaires :</strong> Lundi - Samedi · 8h00 - 18h00
+      </p>
     </div>
-    <nav class="footer__links">
-      <a href="index.html#mission">About Us</a>
-      <a href="products.html">Products</a>
-      <a href="index.html#academy">Dynace Journal</a>
-      <a href="index.html">Privacy Policy</a>
-    </nav>
+
+    <!-- Colonne 2 : Liens rapides -->
+    <div>
+      <h4 class="footer__title">Navigation</h4>
+      <nav class="footer__links">
+        <a href="index.html">Accueil</a>
+        <a href="#gamme">Nos produits</a>
+        <a href="#">Assistance / Conseil</a>
+        <a href="https://wa.me/22382016376">Contact</a>
+      </nav>
+    </div>
+
+    <!-- Colonne 3 : Dynace Global -->
+    <div>
+      <h4 class="footer__title">Dynace Global</h4>
+      <nav class="footer__links">
+        <a href="#">À propos de Dynace</a>
+        <a href="#">Notre réseau</a>
+        <a href="#">Devenir distributeur</a>
+        <a href="#">Événements</a>
+      </nav>
+    </div>
+
+    <!-- Colonne 4 : Légal & Contact -->
+    <div>
+      <h4 class="footer__title">Contact & Légal</h4>
+      <nav class="footer__links">
+        <a href="https://wa.me/22382016376">WhatsApp</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Conditions générales</a>
+        <a href="#">Mentions légales</a>
+      </nav>
+    </div>
   </div>
+
+  <!-- Bas de page -->
   <div class="wrap footer__legal">
-    © 2025 Dynamic Ace Global Sdn Bhd. 202201043169 (1488866-W) AJL932468. All rights reserved.
+    <p style="margin:0;">
+      © 2026 <strong>G-J SHOP</strong> — Compléments alimentaires Dynace Global. 
+      Tous droits réservés. | 
+      <a href="#" style="color:var(--color-gold-soft);text-decoration:underline;">Politique de confidentialité</a>
+    </p>
+    <p style="margin-top:6px;font-size:11px;color:rgba(251,252,249,0.3);">
+      Dynace Global est une entreprise de compléments alimentaires et de réseau de vente directe.
+    </p>
   </div>
 </footer>
 
@@ -325,7 +344,7 @@
 <div class="cart-overlay" id="cartOverlay"></div>
 <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
   <div class="cart-drawer__head">
-    <h3>Votre panier</h3>
+    <h3>🛒 Votre panier</h3>
     <button type="button" class="cart-drawer__close" id="cartClose" aria-label="Fermer le panier">×</button>
   </div>
   <div class="cart-drawer__items" id="cartItems">
@@ -334,9 +353,9 @@
   <div class="cart-drawer__foot">
     <div class="cart-total">
       <span>Total</span>
-      <span id="cartTotal">$0</span>
+      <span id="cartTotal">0 FCFA</span>
     </div>
-    <a href="https://member.dynaceglobal.com/System/Security/hylogin.aspx" class="btn btn--primary cart-checkout">Passer par mon distributeur</a>
+    <a href="https://wa.me/22382016376" class="btn btn--primary cart-checkout">📱 Passer par mon distributeur</a>
     <p class="cart-note">Les commandes sont finalisées auprès de votre distributeur Dynace ou via votre espace membre.</p>
   </div>
 </aside>
@@ -344,8 +363,3 @@
 <script src="product.js"></script>
 </body>
 </html>
-<a href="https://wa.me/1234567890" target="_blank">
-  
-</a>
-class="btn btn--primary cart-checkout"
->Passer par mon distributeur</a>

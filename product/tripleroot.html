@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Triple Root Coffee — Dynace Global</title>
+<title>Triple Root Coffee — G-J SHOP | Dynace Global</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -11,19 +11,18 @@
 </head>
 <body>
 
+<!-- ================= NAV ================= -->
 <header class="nav" id="nav">
   <div class="nav__inner">
-    <a href="index.html" class="nav__logo">
-      <span class="node-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40"><circle cx="8" cy="10" r="3"/><circle cx="32" cy="10" r="3"/><circle cx="20" cy="30" r="3"/><line x1="8" y1="10" x2="32" y2="10"/><line x1="8" y1="10" x2="20" y2="30"/><line x1="32" y1="10" x2="20" y2="30"/></svg>
-      </span>
-      DYNACE
+    <a href="/index.html" class="nav__logo">
+      <img src="/assets/logo/1.jpeg" alt="G-J SHOP" class="nav__logo-img" />
+      <span class="nav__logo-text">G-J SHOP</span>
     </a>
     <nav class="nav__links" id="navLinks">
-      <a href="index.html#mission">About Us</a>
-      <a href="products.html" class="is-active">Products</a>
-      <a href="index.html#academy">Dynace Journal</a>
-      <a href="https://member.dynaceglobal.com/System/Security/hylogin.aspx" class="nav__cta">Sign In</a>
+      <a href="/index.html">Accueil</a>
+      <a href="/products.html" class="is-active">Nos produits</a>
+      <a href="#">Informations</a>
+      <a href="https://wa.me/22382016376" class="nav__cta">Contact</a>
       <button type="button" class="nav__cart" id="cartToggle" aria-label="Ouvrir le panier">
         <svg viewBox="0 0 24 24"><path d="M4 5h2l2.4 12.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></svg>
         <span class="nav__cart-count" id="cartCount">0</span>
@@ -35,24 +34,26 @@
   </div>
 </header>
 
+<!-- ================= BREADCRUMB ================= -->
 <div class="wrap">
   <p class="breadcrumb">
-    <a href="index.html">Accueil</a><span>/</span><a href="products.html">Nos produits</a><span>/</span><strong>Triple Root Coffee</strong>
+    <a href="/index.html">Accueil</a><span>/</span><a href="/products.html">Nos produits</a><span>/</span><strong>Triple Root Coffee</strong>
   </p>
 </div>
 
+<!-- ================= DETAIL HERO ================= -->
 <section class="detail-hero wrap">
   <div class="detail-hero__visual" data-fallback>
     <img src="/assets/produit/tripleroot.webp" alt="Triple Root Coffee" onerror="this.closest('.detail-hero__visual').classList.add('img-missing')">
   </div>
   <div class="detail-hero__text">
-    <p class="eyebrow">Triple Root Coffee</p>
+    <p class="eyebrow">☕ Triple Root Coffee</p>
     <h1>La force à la racine.</h1>
-    <p class="lede">Endurance, concentration et vitalité masculine, dans chaque gorgée.</p>
+    <p class="lede">Un complément alimentaire sous forme de café, pensé pour soutenir l'endurance, la concentration et la vitalité au quotidien.</p>
     <div class="detail-hero__price">
-      <span class="price">$40</span>
+      <span class="price">36 000 FCFA</span>
     </div>
-    <div class="detail-hero__actions cart-control" data-id="triple-root-coffee" data-name="Triple Root Coffee" data-price="40">
+    <div class="detail-hero__actions cart-control" data-id="triple-root-coffee" data-name="Triple Root Coffee" data-price="36000">
       <div class="qty" data-qty>
         <button type="button" class="qty__btn" data-action="dec" aria-label="Diminuer la quantité">−</button>
         <span class="qty__val" data-qty-val>1</span>
@@ -60,45 +61,51 @@
       </div>
       <button type="button" class="btn btn--cart" data-add-to-cart style="width:auto;">Ajouter au panier</button>
     </div>
+    <p style="margin-top:16px;font-size:13px;color:var(--color-gray);">
+      🌿 Complément alimentaire · Rejoignez notre réseau pour bénéficier de tarifs préférentiels
+    </p>
   </div>
 </section>
 
+<!-- ================= À PROPOS ================= -->
 <section class="detail-block">
   <div class="wrap">
-    <p class="kicker">À propos</p>
+    <p class="kicker">📌 À propos</p>
     <h2>Qu'est-ce que Triple Root Coffee ?</h2>
-    <p class="lede">Triple Root Coffee est une formule café pensée pour les hommes, associant des racines traditionnelles reconnues pour soutenir la force, l'endurance et la concentration au quotidien.</p>
+    <p class="lede">Triple Root Coffee est un complément alimentaire sous forme de café, associant des racines traditionnelles reconnues pour soutenir la vitalité, l'endurance et la concentration au quotidien. Une formule pensée pour accompagner votre bien-être.</p>
   </div>
 </section>
 
+<!-- ================= CAUSES ================= -->
 <section class="detail-block" style="padding-top:0;">
   <div class="wrap">
-    <h2>Quelles sont les causes de la fatigue et de la baisse de performance ?</h2>
+    <h2>Pourquoi soutenir sa vitalité au quotidien ?</h2>
     <div class="causes-grid">
       <div class="cause-card reveal">
-        <h3>Stress chronique</h3>
-        <p>Le cortisol élevé épuise progressivement les réserves d'énergie naturelles.</p>
+        <h3>🧘 Gestion du stress</h3>
+        <p>Un stress bien géré préserve l'énergie et la concentration.</p>
       </div>
       <div class="cause-card reveal">
-        <h3>Manque de sommeil</h3>
-        <p>Une récupération insuffisante réduit la vigueur et la concentration.</p>
+        <h3>😴 Sommeil réparateur</h3>
+        <p>Une récupération de qualité est essentielle pour la vitalité.</p>
       </div>
       <div class="cause-card reveal">
-        <h3>Carence en zinc</h3>
-        <p>Le zinc joue un rôle clé dans la vitalité et l'équilibre hormonal masculin.</p>
+        <h3>🥗 Alimentation équilibrée</h3>
+        <p>Les nutriments essentiels soutiennent l'énergie et l'endurance.</p>
       </div>
       <div class="cause-card reveal">
-        <h3>Sédentarité</h3>
-        <p>Le manque d'activité physique diminue l'endurance globale.</p>
+        <h3>🤝 Rejoignez notre réseau</h3>
+        <p>Devenez distributeur Dynace et partagez les bienfaits de nos compléments alimentaires.</p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ================= INGRÉDIENTS ================= -->
 <section class="detail-block ingredients">
   <div class="wrap">
-    <p class="kicker">Formulation</p>
-    <h2>Ingrédients principaux de TRIPLE ROOT COFFEE</h2>
+    <p class="kicker">🧪 Formulation</p>
+    <h2>Ingrédients principaux de Triple Root Coffee</h2>
     <div class="ingredients-grid">
       <div class="ingredient-card reveal">
         <span class="node-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="2" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="22" y2="12"/></svg></span>
@@ -120,20 +127,25 @@
   </div>
 </section>
 
+<!-- ================= MODE D'EMPLOI ================= -->
 <section class="detail-block">
   <div class="wrap">
-    <p class="kicker">Mode d'emploi</p>
-    <h2>Comment consommer</h2>
+    <p class="kicker">📖 Mode d'emploi</p>
+    <h2>Comment consommer Triple Root Coffee</h2>
     <div class="usage">
       <span class="node-ico node-ico--light"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><line x1="12" y1="6" x2="6" y2="18"/><line x1="12" y1="6" x2="18" y2="18"/></svg></span>
-      <p>1 sachet le matin dans 150ml d'eau chaude, à mélanger et déguster.</p>
+      <p>
+        1 sachet le matin dans 150ml d'eau chaude, à mélanger et déguster.<br>
+        <strong>Ne pas dépasser la dose journalière recommandée.</strong> Ce complément alimentaire ne se substitue pas à une alimentation variée et équilibrée.
+      </p>
     </div>
   </div>
 </section>
 
+<!-- ================= AUTRES PRODUITS ================= -->
 <section class="other-products">
   <div class="wrap">
-    <p class="kicker">Découvrez d'autres produits</p>
+    <p class="kicker">🛍️ Découvrez d'autres produits</p>
     <div class="other-products__scroll">
       <a href="rocenta.html" class="other-card">
         <div class="other-card__visual" data-fallback>
@@ -175,40 +187,85 @@
         <div class="other-card__visual" data-fallback>
           <img src="assets/daynight.jpg" alt="Day & Night Protection Toothpaste" loading="lazy" onerror="this.closest('.other-card__visual').classList.add('img-missing')">
         </div>
-        <p>Day & Night Protection Toothpaste</p>
+        <p>Day &amp; Night</p>
       </a>
     </div>
   </div>
 </section>
 
+<!-- ================= FOOTER ================= -->
 <footer class="footer">
   <div class="wrap footer__grid">
+    <!-- Colonne 1 : Logo & Infos -->
     <div>
       <a href="index.html" class="nav__logo nav__logo--footer">
         <span class="node-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40"><circle cx="8" cy="10" r="3"/><circle cx="32" cy="10" r="3"/><circle cx="20" cy="30" r="3"/><line x1="8" y1="10" x2="32" y2="10"/><line x1="8" y1="10" x2="20" y2="30"/><line x1="32" y1="10" x2="20" y2="30"/></svg>
         </span>
-        DYNACE
+        G-J SHOP
       </a>
-      <p class="footer__addr">D-G-05, One South Street Mall, Jln OS, Serdang Perdana,<br>43300, Seri Kembangan, S.D.E</p>
-      <p class="footer__addr">Email : <a href="mailto:support@dynaceglobal.com">support@dynaceglobal.com</a></p>
+      <p class="footer__addr">
+        <strong>📍 Adresse :</strong> Bamako Mali, Kalaban Coro<br>
+        <strong>📞 Téléphone :</strong> <a href="tel:+22382016376">+223 82 01 63 76</a><br>
+        <strong>📧 Email :</strong> <a href="mailto:gjshop@dynace.com">gjshop@dynace.com</a>
+      </p>
+      <p class="footer__addr" style="margin-top:12px;font-size:13px;color:rgba(251,252,249,0.6);">
+        <strong>Horaires :</strong> Lundi - Samedi · 8h00 - 18h00
+      </p>
     </div>
-    <nav class="footer__links">
-      <a href="index.html#mission">About Us</a>
-      <a href="products.html">Products</a>
-      <a href="index.html#academy">Dynace Journal</a>
-      <a href="index.html">Privacy Policy</a>
-    </nav>
+
+    <!-- Colonne 2 : Liens rapides -->
+    <div>
+      <h4 class="footer__title">Navigation</h4>
+      <nav class="footer__links">
+        <a href="index.html">Accueil</a>
+        <a href="products.html">Nos produits</a>
+        <a href="#">Assistance / Conseil</a>
+        <a href="https://wa.me/22382016376">Contact</a>
+      </nav>
+    </div>
+
+    <!-- Colonne 3 : Dynace Global -->
+    <div>
+      <h4 class="footer__title">Dynace Global</h4>
+      <nav class="footer__links">
+        <a href="#">À propos de Dynace</a>
+        <a href="#">Notre réseau</a>
+        <a href="#">Devenir distributeur</a>
+        <a href="#">Événements</a>
+      </nav>
+    </div>
+
+    <!-- Colonne 4 : Légal & Contact -->
+    <div>
+      <h4 class="footer__title">Contact & Légal</h4>
+      <nav class="footer__links">
+        <a href="https://wa.me/22382016376">WhatsApp</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Conditions générales</a>
+        <a href="#">Mentions légales</a>
+      </nav>
+    </div>
   </div>
+
+  <!-- Bas de page -->
   <div class="wrap footer__legal">
-    © 2025 Dynamic Ace Global Sdn Bhd. 202201043169 (1488866-W) AJL932468. All rights reserved.
+    <p style="margin:0;">
+      © 2026 <strong>G-J SHOP</strong> — Compléments alimentaires Dynace Global. 
+      Tous droits réservés. | 
+      <a href="#" style="color:var(--color-gold-soft);text-decoration:underline;">Politique de confidentialité</a>
+    </p>
+    <p style="margin-top:6px;font-size:11px;color:rgba(251,252,249,0.3);">
+      Dynace Global est une entreprise de compléments alimentaires et de réseau de vente directe.
+    </p>
   </div>
 </footer>
 
+<!-- ================= CART DRAWER ================= -->
 <div class="cart-overlay" id="cartOverlay"></div>
 <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
   <div class="cart-drawer__head">
-    <h3>Votre panier</h3>
+    <h3>🛒 Votre panier</h3>
     <button type="button" class="cart-drawer__close" id="cartClose" aria-label="Fermer le panier">×</button>
   </div>
   <div class="cart-drawer__items" id="cartItems">
@@ -217,9 +274,9 @@
   <div class="cart-drawer__foot">
     <div class="cart-total">
       <span>Total</span>
-      <span id="cartTotal">$0</span>
+      <span id="cartTotal">0 FCFA</span>
     </div>
-    <a href="https://member.dynaceglobal.com/System/Security/hylogin.aspx" class="btn btn--primary cart-checkout">Passer par mon distributeur</a>
+    <a href="https://wa.me/22382016376" class="btn btn--primary cart-checkout">📱 Passer par mon distributeur</a>
     <p class="cart-note">Les commandes sont finalisées auprès de votre distributeur Dynace ou via votre espace membre.</p>
   </div>
 </aside>
